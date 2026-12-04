@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Bestdeals</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F5F7FA;--sf:#fff;--ink:#16202E;--mu:#5B677A;--ln:#DDE3EC;--pr:#1F4FD8;--prt:#E6ECFD;--gr:#0B7A5C;--grt:#DDF3EA;--am:#B77900;--amt:#FFF1CC;--rd:#B3261E;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0F1623;--sf:#18212F;--ink:#E8EDF5;--mu:#9AA7BA;--ln:#2A3547;--pr:#8EA9FF;--prt:#1E2A4D;--gr:#4FD1A5;--grt:#12332B;--am:#F2B230;--amt:#3A2F10;--rd:#FF8A80;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0F1623;--sf:#18212F;--ink:#E8EDF5;--mu:#9AA7BA;--ln:#2A3547;--pr:#8EA9FF;--prt:#1E2A4D;--gr:#4FD1A5;--grt:#12332B;--am:#F2B230;--amt:#3A2F10;--rd:#FF8A80;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*:before,*:after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 'Schibsted Grotesk',system-ui,-apple-system,'Segoe UI',sans-serif}
+a{color:var(--pr)}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;padding:10px 20px;background:var(--sf);border-bottom:1px solid var(--ln)}
+.logo{font-weight:700;font-size:1.25rem;letter-spacing:-.02em;color:var(--ink);text-decoration:none}
+nav{display:flex;gap:4px;flex:1;flex-wrap:wrap}
+nav a{padding:6px 12px;border-radius:6px;color:var(--mu);text-decoration:none;font-weight:500}
+nav a.on{background:var(--prt);color:var(--pr)}
+main{max-width:1080px;margin:0 auto;padding:20px}
+h2{font-size:1.6rem;margin:0 0 12px;letter-spacing:-.01em}
+h3,h4{margin:0 0 6px}
+footer{max-width:1080px;margin:0 auto;padding:0 20px 40px;color:var(--mu);font-size:.85rem}
+input,select,textarea{font:inherit;color:var(--ink);background:var(--sf);border:1px solid var(--ln);border-radius:6px;padding:6px 9px;max-width:100%}
+textarea{width:100%;min-height:80px}
+:focus-visible{outline:2px solid var(--pr);outline-offset:2px}
+.lay{display:grid;grid-template-columns:210px 1fr;gap:20px;align-items:start}
+@media(max-width:760px){.lay{grid-template-columns:1fr}}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.card{background:var(--sf);border:1px solid var(--ln);border-radius:8px;padding:14px}
+.card h4 a{color:var(--ink);text-decoration:none}
+.fl label{display:flex;gap:7px;align-items:center;padding:2px 0}
+.fl h4{margin:14px 0 4px;font-size:.85rem;color:var(--mu)}
+.fl h4:first-child{margin-top:0}
+.mu{color:var(--mu);font-size:.85rem}
+.tip{display:block;color:var(--mu);font-size:.76rem;line-height:1.35}
+.sp{color:var(--mu);margin:0 0 6px;font-size:.82rem}
+.pr{font-size:1.25rem;font-weight:700;color:var(--gr)}
+.star{color:var(--am);font-weight:700}
+.tag{display:inline-block;padding:1px 9px;border-radius:99px;font-size:.76rem;font-weight:500;background:var(--prt);color:var(--pr)}
+.ok{background:var(--grt);color:var(--gr)}
+.warn{background:var(--amt);color:var(--am)}
+.mon{display:block;width:72%;height:64px;margin:4px auto 20px;border:4px solid var(--ink);border-radius:5px;background:linear-gradient(135deg,var(--prt),var(--grt));position:relative}
+.mon:after{content:"";position:absolute;left:32%;right:32%;bottom:-12px;height:6px;background:var(--ink);border-radius:2px}
+.btn{display:inline-block;padding:5px 12px;border-radius:6px;border:1px solid var(--pr);color:var(--pr);background:transparent;font:inherit;font-size:.85rem;font-weight:500;cursor:pointer}
+.btn.f{background:var(--pr);color:var(--sf)}
+.btn.d{border-color:var(--rd);color:var(--rd)}
+.lnk{background:none;border:0;color:var(--pr);cursor:pointer;font:inherit;font-size:.85rem;padding:0;text-decoration:underline}
+.sc{overflow-x:auto;margin:10px 0}
+table{border-collapse:collapse;width:100%;font-size:.9rem;background:var(--sf);border:1px solid var(--ln)}
+th,td{padding:9px 12px;border-bottom:1px solid var(--ln);text-align:left;vertical-align:top}
+th{background:var(--prt)}
+td.d{background:var(--amt)}
+.rv{border-top:1px solid var(--ln);padding:10px 0}
+.rv p{margin:4px 0}
+.tabs{display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap}
+.auth{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;max-width:720px;margin:0 auto}
+.pim{display:block;margin:0 auto 10px;max-width:260px}
+.pim svg{display:block;width:100%;height:auto}
+.pim.s{max-width:110px;margin-bottom:6px}
+:root{--bg:#F6F3FF;--pr:#6C2BD9;--prt:#EDE4FF;--gr:#0A8F62;--grt:#D9F7EA;--am:#B45309;--amt:#FFF0C2;--co:#E0245E}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#150F2B;--sf:#1F1840;--ln:#352B66;--pr:#B79BFF;--prt:#2B2060;--gr:#4FE0A8;--grt:#0F3A2C;--am:#FFC93C;--amt:#3D2F0A}}
+:root[data-theme="dark"]{--bg:#150F2B;--sf:#1F1840;--ln:#352B66;--pr:#B79BFF;--prt:#2B2060;--gr:#4FE0A8;--grt:#0F3A2C;--am:#FFC93C;--amt:#3D2F0A}
+header{background:linear-gradient(100deg,#5B21B6,#9D2BD6 55%,#D6246E);border:0}
+.logo,header .lnk,header .mu{color:#fff}
+nav a{color:#ffffffd9}
+nav a.on{background:#ffffff33;color:#fff}
+header .btn{border-color:#fff;color:#fff}
+header .btn.f{background:#fff;color:#5B21B6}
+.hero{position:relative;overflow:hidden;border-radius:18px;padding:34px 28px;margin-bottom:22px;color:#fff;background:linear-gradient(120deg,#5B21B6,#9D2BD6 55%,#FF6B3D)}
+.hero:before,.hero:after{content:"";position:absolute;border-radius:50%;opacity:.9}
+.hero:before{width:220px;height:220px;right:-50px;top:-70px;background:#FFC93C}
+.hero:after{width:140px;height:140px;right:90px;bottom:-60px;background:#2EE6A6}
+.hero div{position:relative;z-index:1;max-width:520px}
+.hero h1{font-size:clamp(1.9rem,4.5vw,2.8rem);line-height:1.1;letter-spacing:-.02em;margin:0 0 10px}
+.hero p{margin:0 0 10px;font-size:1.05rem}
+.chp{display:inline-block;margin:4px 8px 0 0;padding:3px 12px;border-radius:99px;background:#ffffff2e;border:1px solid #ffffff66;font-size:.85rem}
+@media(max-width:640px){.hero:before{width:110px;height:110px;right:-35px;top:-45px}.hero:after{display:none}}
+.pim.t{max-width:none;padding:10px;border-radius:12px;background:hsl(var(--hu) 85% 93%)}
+.pim.t.s{max-width:110px;padding:6px}
+.pim img{display:block;width:100%;height:150px;object-fit:contain;mix-blend-mode:multiply}
+.pim.s img{height:70px}
+.ph img+svg{display:none}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .pim.t{background:hsl(var(--hu) 35% 20%)}:root:not([data-theme="light"]) .pim img{mix-blend-mode:normal}}
+:root[data-theme="dark"] .pim.t{background:hsl(var(--hu) 35% 20%)}
+:root[data-theme="dark"] .pim img{mix-blend-mode:normal}
+.pr{font-size:1.4rem}
+.tag.hot{background:var(--co);color:#fff}
+.grid .card{transition:transform .15s,box-shadow .15s}
+.grid .card:hover{transform:translateY(-3px);box-shadow:0 12px 26px #6c2bd926}
+@media(prefers-reduced-motion:reduce){.grid .card{transition:none}.grid .card:hover{transform:none}}
+.ov{position:fixed;inset:0;z-index:20;background:rgba(15,10,40,.62);display:flex;justify-content:center;align-items:flex-start;padding:max(16px,env(safe-area-inset-top,0px)) 12px max(16px,env(safe-area-inset-bottom,0px))}
+.md{background:var(--bg);border-radius:16px;max-width:980px;width:100%;max-height:100%;overflow:auto;padding:18px}
+.mh{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.slots{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}
+.slot{background:var(--sf);border:1px solid var(--ln);border-radius:12px;padding:8px;text-align:center;font-size:.85rem;display:flex;flex-direction:column;align-items:center;gap:2px}
+.slot.empty{border-style:dashed;color:var(--mu);justify-content:center;min-height:100px}
+.strip{display:flex;gap:10px;overflow-x:auto;padding-bottom:8px;margin-bottom:12px}
+.pick{flex:0 0 140px;background:var(--sf);border:1px solid var(--ln);border-radius:12px;padding:8px;cursor:pointer;font:inherit;font-size:.8rem;color:var(--ink);text-align:center}
+.pick:hover{border-color:var(--pr)}
+@media(max-width:640px){.slots{grid-template-columns:repeat(2,1fr)}}
+.two{display:grid;grid-template-columns:1fr 1.4fr;gap:18px;align-items:start}
+@media(max-width:760px){.two{grid-template-columns:1fr}}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(20px + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--bg);padding:9px 16px;border-radius:8px;z-index:9;font-size:.9rem}
+</style>
+</head>
+<body>
+<header id="hd"></header>
+<main id="app"></main>
+<div id="md"></div>
+<footer>This is a demo with sample data. Prices, ratings and reviews are illustrative, and accounts live only in your browser. <button class="lnk" onclick="rs()">Reset demo data</button></footer>
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const RK={customer:1,moderator:2,admin:3,owner:4};
+const GL={IPS:'Wide viewing angles and accurate colours. A good all-rounder.',VA:'Deeper blacks and more contrast, but colours shift when viewed from the side.',OLED:'Every pixel makes its own light, so blacks are perfect. Premium price.',SDR:'Standard picture with no extra brightness for HDR content.',HDR10:'Accepts HDR video, but the screen may not get much brighter.',HDR400:'Entry-level HDR: brighter highlights than SDR.',HDR600:'Mid-level HDR with brighter peaks and better contrast.',nits:'Brightness. About 250 suits a dim room, 400 or more suits a bright one.',Hz:'Refreshes per second. Higher feels smoother, mainly for gaming.',FHD:'1920×1080. Fine for 24 inches and under.',QHD:'2560×1440. Sharper than FHD and a sweet spot at 27 inches.','4K':'3840×2160. Very sharp, great for text and creative work.',UWQHD:'3440×1440. Extra wide, like two screens in one.'};
+const seed=()=>({v:2,u:null,
+users:[{id:1,n:'Alex',e:'customer@demo.sg',r:'customer',v:1,sv:[],d:'2026-01-12'},{id:2,n:'Mei',e:'moderator@demo.sg',r:'moderator',v:1,d:'2026-01-12'},{id:3,n:'Dan',e:'admin@demo.sg',r:'admin',v:1,d:'2026-01-12'},{id:4,n:'You',e:'owner@demo.sg',r:'owner',v:1,d:'2026-01-12'}],
+P:[
+{id:1,n:'Dell 27 4K USB-C',sz:27,res:'4K',pn:'IPS',hz:100,hdr:'HDR400',nit:400,o:[['Gain City',389,3,1],['Courts',409,3,1],['Dell Store',449,3,1]]},
+{id:2,n:'LG UltraGear 27 QHD',sz:27,res:'QHD',pn:'IPS',hz:165,hdr:'HDR400',nit:400,o:[['Courts',349,3,1],['Gain City',359,2,1],['Challenger',369,1,1]]},
+{id:3,n:'Samsung Odyssey 27 QHD',sz:27,res:'QHD',pn:'VA',hz:144,hdr:'HDR10',nit:350,o:[['Samsung Store',319,1,1],['Courts',335,1,1],['Gain City',309,2,0]]},
+{id:4,n:'ASUS ProArt 24 FHD',sz:24,res:'FHD',pn:'IPS',hz:75,hdr:'SDR',nit:300,o:[['Challenger',189,3,1],['Gain City',199,3,1]]},
+{id:5,n:'Gigabyte 32 4K',sz:32,res:'4K',pn:'IPS',hz:144,hdr:'HDR400',nit:400,o:[['Gain City',599,3,1],['Courts',629,3,1],['Challenger',615,1,1]]},
+{id:6,n:'MSI Optix 24 FHD',sz:24,res:'FHD',pn:'VA',hz:165,hdr:'SDR',nit:250,o:[['Challenger',159,1,1],['Courts',169,1,1]]},
+{id:7,n:'Philips 34 Ultrawide',sz:34,res:'UWQHD',pn:'VA',hz:100,hdr:'HDR10',nit:300,o:[['Courts',429,2,1],['Gain City',449,3,1]]},
+{id:8,n:'Alienware 27 OLED QHD',sz:27,res:'QHD',pn:'OLED',hz:240,hdr:'HDR600',nit:450,o:[['Dell Store',1099,3,1],['Gain City',1139,3,1]]}],
+R:[
+{id:1,p:1,u:1,n:'Alex',r:5,t:'Text is sharp and USB-C charging means one cable to my laptop. Used for 4 months.',v:1,s:'ok',x:''},
+{id:2,p:1,u:0,n:'Priya',r:3,t:'Good screen but the stand wobbles a little. HDR is mild.',v:1,s:'ok',x:''},
+{id:3,p:2,u:0,n:'Kenji',r:4,t:'Very smooth for gaming. Bought at Courts, no issues in 6 months.',v:1,s:'ok',x:''},
+{id:4,p:3,u:0,n:'Sam',r:4,t:'Great contrast for the price. Viewing angles are narrower than IPS.',v:0,s:'ok',x:''},
+{id:5,p:3,u:0,n:'Troll99',r:1,t:'Buy from my link for cheaper!!!',v:0,s:'ok',x:'Reported by Alex: spam'},
+{id:6,p:8,u:0,n:'Li',r:5,t:'Blacks look unreal. Check the warranty covers burn-in before you buy.',v:1,s:'ok',x:''}],
+C:[{n:'Monitors',a:['Screen type','HDR','Refresh rate','Resolution','Warranty'],l:1},{n:'Skincare',a:['Skin type','SPF','Key ingredients','Warranty'],l:0}],
+L:[]});
+let S,CMP=[],OD=false,TAB='mod',PSEL=1,F={q:'',pn:[],hdr:[],w:0,res:'',max:1200,sort:'price'};
+function load(){try{S=JSON.parse(localStorage.getItem('bd1'))}catch(e){}if(!S||!S.P||S.v!=2)S=seed()}
+function save(){try{localStorage.setItem('bd1',JSON.stringify(S))}catch(e){}}
+const me=()=>S.users.find(u=>u.id==S.u);
+const rank=()=>me()?RK[me().r]:0;
+const lg=m=>{S.L.unshift(new Date().toLocaleTimeString()+' '+me().n+' '+m);S.L=S.L.slice(0,12)};
+const money=n=>'S$'+n.toLocaleString('en-SG');
+const wy=y=>y+(y>1?' years':' year');
+const stars=n=>'★'.repeat(n)+'☆'.repeat(5-n);
+const rt=p=>{const a=S.R.filter(r=>r.p==p.id&&r.s=='ok');return[a.length?a.reduce((s,r)=>s+r.r,0)/a.length:0,a.length]};
+const ch=p=>{const a=p.o.filter(x=>x[3]);return(a.length?a:p.o).slice().sort((x,y)=>x[1]-y[1])[0]};
+const rtx=p=>{const[a,n]=rt(p);return n?`<span class="star">★ ${a.toFixed(1)}</span> (${n})`:'<span class="mu">No reviews yet</span>'};
+function toast(m){const t=document.createElement('div');t.className='toast';t.textContent=m;document.body.appendChild(t);setTimeout(()=>t.remove(),2200)}
+function rs(){try{localStorage.removeItem('bd1')}catch(e){}location.reload()}
+function su(v){S.u=v?+v:null;save();route()}
+
+function nav(){const h=location.hash.slice(1)||'browse',r=rank();
+$('#hd').innerHTML=`<a class="logo" href="#browse">Bestdeals</a><nav><a href="#browse" class="${/^(browse|product-\d+)$/.test(h)?'on':''}">Browse</a><a href="#browse" onclick="cm();return false">Compare (${CMP.length})</a>${r>=2?`<a href="#admin" class="${h=='admin'?'on':''}">Admin</a>`:''}</nav>${me()?`<a class="btn" href="#account">${esc(me().n)} (${me().r})</a> <button class="lnk" onclick="out()">Sign out</button>`:`<a class="btn" href="#login">Sign in</a> <a class="btn f" href="#register">Create account</a>`}`}
+
+function route(){const h=location.hash.slice(1)||'browse',m=h.match(/^product-(\d+)$/);if(me()&&me().b)S.u=null;$('#md').innerHTML='';document.body.style.overflow='';nav();
+if(m)prod(+m[1]);else if(h=='compare')location.hash='browse';else if(h=='admin')adm();else if(h=='login')lgn();else if(h=='register')reg();else if(h=='account')acct();else if(h=='verify')vf();else if(h=='forgot')fg();else browse();window.scrollTo(0,0)}
+
+/* Browse */
+function tf(k,v,on){F[k]=on?F[k].concat(v):F[k].filter(x=>x!=v);list()}
+function browse(){const ck=(k,a)=>a.map(v=>`<label><input type="checkbox" ${F[k].includes(v)?'checked':''} onchange="tf('${k}','${v}',this.checked)"> ${v}</label>`).join('');
+$('#app').innerHTML=`<section class="hero"><div><h1>Stop overpaying for your next monitor.</h1><p>We line up every Singapore store, explain the jargon in plain words and show what real buyers say.</p><span class="chp">${S.P.length} monitors</span><span class="chp">${new Set(S.P.flatMap(p=>p.o.map(o=>o[0]))).size} stores compared</span><span class="chp">Verified buyer reviews</span></div></section><div class="lay"><aside class="card fl"><h4>Search</h4><input type="search" value="${esc(F.q)}" placeholder="Model or brand" oninput="F.q=this.value;list()" style="width:100%"><h4>Screen type</h4>${ck('pn',['IPS','VA','OLED'])}<h4>HDR level</h4>${ck('hdr',['SDR','HDR10','HDR400','HDR600'])}<h4>Warranty</h4><select onchange="F.w=+this.value;list()"><option value="0">Any</option><option value="2" ${F.w==2?'selected':''}>2 years or more</option><option value="3" ${F.w==3?'selected':''}>3 years or more</option></select><h4>Resolution</h4><select onchange="F.res=this.value;list()"><option value="">Any</option>${['FHD','QHD','4K','UWQHD'].map(x=>`<option ${F.res==x?'selected':''}>${x}</option>`).join('')}</select><h4>Max price: <span id="mx">${money(F.max)}</span></h4><input type="range" min="150" max="1200" step="10" value="${F.max}" oninput="F.max=+this.value;$('#mx').textContent=money(F.max);list()" style="width:100%"></aside><section><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><b id="cnt"></b><label class="mu">Sort <select onchange="F.sort=this.value;list()"><option value="price">Lowest price</option><option value="high" ${F.sort=='high'?'selected':''}>Highest price</option><option value="rate" ${F.sort=='rate'?'selected':''}>Best rated</option></select></label></div><div class="grid" id="ls"></div></section></div>`;list()}
+const card=p=>{const c=ch(p);return`<div class="card"><a class="pim t" style="--hu:${(p.id*47)%360}" href="#product-${p.id}" aria-label="${esc(p.n)}">${img(p)}</a><h4><a href="#product-${p.id}">${esc(p.n)}</a></h4><p class="sp">${p.sz}", ${p.res}, ${p.pn}, ${p.hz}Hz, ${p.hdr}</p><div class="pr">From ${money(c[1])}</div><span class="tip">Cheapest at ${esc(c[0])}</span>${spread(p)?`<span class="tag hot" style="margin-top:4px">Save ${money(spread(p))} vs the priciest store</span>`:''}<div style="margin:8px 0"><span class="tag ${c[2]>=3?'ok':c[2]<2?'warn':''}">${wy(c[2])} warranty</span> ${rtx(p)}</div><div style="display:flex;justify-content:space-between;align-items:center"><button class="btn ${CMP.includes(p.id)?'f':''}" onclick="tg(${p.id})">${CMP.includes(p.id)?'In compare':'Compare'}</button><button class="lnk" onclick="sv(${p.id},this)">${sd(p)}</button></div></div>`};
+function list(){const f=F,a=S.P.filter(p=>{const c=ch(p);return(!f.q||p.n.toLowerCase().includes(f.q.toLowerCase()))&&(!f.pn.length||f.pn.includes(p.pn))&&(!f.hdr.length||f.hdr.includes(p.hdr))&&c[2]>=f.w&&(!f.res||p.res==f.res)&&c[1]<=f.max});
+a.sort((x,y)=>f.sort=='rate'?rt(y)[0]-rt(x)[0]:f.sort=='high'?ch(y)[1]-ch(x)[1]:ch(x)[1]-ch(y)[1]);
+$('#cnt').textContent=a.length+(a.length==1?' monitor':' monitors');
+$('#ls').innerHTML=a.length?a.map(card).join(''):'<p class="mu" style="grid-column:1/-1">No monitors match these filters. Try removing one.</p>'}
+function tg(id){if(!CMP.includes(id)){const a=S.P.find(x=>x.id==id),b=S.P.find(x=>x.id==CMP[0]);if(b&&cat(a)!=cat(b)){toast('You can only compare products from the same category.');return}if(CMP.length>=4){toast('You can compare up to 4 products.');return}CMP.push(id)}nav();if($('#ls'))list();cm()}
+
+/* Product */
+function prod(id){const p=S.P.find(x=>x.id==id);if(!p){location.hash='browse';return}
+const c=ch(p),sp=[['Screen type',p.pn,GL[p.pn]],['Resolution',p.res,GL[p.res]],['HDR',p.hdr,GL[p.hdr]],['Brightness',p.nit+' nits',GL.nits],['Refresh rate',p.hz+'Hz',GL.Hz],['Size',p.sz+' inches','']];
+const revs=S.R.filter(r=>r.p==id&&r.s=='ok').reverse(),can=rank()>=1;
+$('#app').innerHTML=`<p><a href="#browse">Back to all monitors</a></p><div class="two"><div class="card"><div class="pim t" style="--hu:${(p.id*47)%360}">${img(p)}</div><h2 style="font-size:1.3rem">${esc(p.n)}</h2><p>${rtx(p)}</p><button class="btn f" onclick="tg(${id})">Compare with another</button> <button class="lnk" onclick="sv(${id},this)">${sd(p)}</button></div><div><h3>Where to buy</h3><div class="sc"><table><tr><th>Store</th><th>Price</th><th>Warranty</th><th>Stock</th><th></th></tr>${p.o.slice().sort((a,b)=>b[3]-a[3]||a[1]-b[1]).map(o=>`<tr><td>${esc(o[0])}</td><td><b>${money(o[1])}</b> ${o===c?'<span class="tag ok">Lowest</span>':''}</td><td>${wy(o[2])}</td><td>${o[3]?'In stock':'<span class="mu">Out of stock</span>'}</td><td><button class="btn" onclick="toast('Demo: this would open the store page.')">Go to store</button></td></tr>`).join('')}</table></div><h3>Specs explained</h3><div class="sc"><table>${sp.map(s=>`<tr><td><b>${s[0]}</b></td><td>${s[1]}<span class="tip">${s[2]}</span></td></tr>`).join('')}</table></div></div></div><h3 style="margin-top:24px">Reviews from buyers (${revs.length})</h3>${revs.map(r=>`<div class="rv"><span class="star">${stars(r.r)}</span> <b>${esc(r.n)}</b> ${r.v?'<span class="tag ok">Verified buyer</span>':''}<p>${esc(r.t)}</p>${r.x?'<span class="mu">Reported, awaiting moderation</span>':can&&r.u!=S.u?`<button class="lnk" onclick="rep(${r.id})">Report</button>`:''}</div>`).join('')||'<p class="mu">No reviews yet. Be the first to share your experience.</p>'}<div style="margin-top:16px">${can?`<div class="card"><h4>Share your experience</h4><p><label>Rating <select id="rr">${[5,4,3,2,1].map(n=>`<option value="${n}">${n} stars</option>`).join('')}</select></label></p><textarea id="rt" placeholder="What’s good and what’s not? Be as honest as you like."></textarea><p><label><input type="checkbox" id="rv"> I have a receipt (demo: earns the verified buyer badge)</label></p><button class="btn f" onclick="sr(${id})">Post review</button></div>`:'<p class="mu"><a href="#login">Sign in</a> or <a href="#register">create an account</a> to write a review.</p>'}</div>`}
+function sr(pid){if(me().b){toast('Your account is suspended.');return}if(!me().v){toast('Verify your email first.');location.hash='verify';return}const t=$('#rt').value.trim();if(t.length<10){toast('Write at least 10 characters.');return}
+S.R.push({id:Date.now(),p:pid,u:S.u,n:me().n,r:+$('#rr').value,t,v:$('#rv').checked?1:0,s:'ok',x:''});save();prod(pid);toast('Review posted')}
+function rep(id){S.R.find(r=>r.id==id).x='Reported by '+me().n;save();route();toast('Reported to moderators')}
+
+/* Compare */
+function rm(id){CMP=CMP.filter(x=>x!=id);nav();CMP.length?cm():cx()}
+function cmpv(){const ps=CMP.map(id=>S.P.find(x=>x.id==id)).filter(Boolean);
+if(ps.length<2)return'<p class="mu">Pick at least two products above to see how they differ.</p>';
+const lr=p=>{const a=S.R.filter(r=>r.p==p.id&&r.s=='ok');const r=a[a.length-1];return r?`${esc(r.n)}: ${esc(r.t.slice(0,90))}${r.t.length>90?'…':''}`:'<span class="mu">No reviews yet</span>'};
+const tp=k=>`<span class="tip">${GL[k]}</span>`;
+const rows=[['Lowest price',p=>`<b>${money(ch(p)[1])}</b><span class="tip">at ${esc(ch(p)[0])}</span>`,p=>ch(p)[1]],['Rating',rtx,p=>rt(p)[0].toFixed(1)],['Screen type',p=>p.pn+tp(p.pn),p=>p.pn],['Resolution',p=>p.res+tp(p.res),p=>p.res],['Size',p=>p.sz+'"',p=>p.sz],['HDR',p=>p.hdr+tp(p.hdr),p=>p.hdr],['Brightness',p=>p.nit+' nits',p=>p.nit],['Refresh rate',p=>p.hz+'Hz',p=>p.hz],['Warranty',p=>wy(ch(p)[2]),p=>ch(p)[2]],['Stores selling',p=>p.o.length,p=>p.o.length],['Latest review',lr,p=>p.id]];
+const body=rows.map(r=>{const d=new Set(ps.map(r[2])).size>1;return(OD&&!d)?'':`<tr><td><b>${r[0]}</b></td>${ps.map(p=>`<td class="${d?'d':''}">${r[1](p)}</td>`).join('')}</tr>`}).join('');
+return`<p><label><input type="checkbox" ${OD?'checked':''} onchange="OD=this.checked;cm()"> Show only differences</label> <span class="mu">Highlighted cells differ between models.</span></p><div class="sc"><table style="min-width:560px"><tr><th></th>${ps.map(p=>`<th><div class="pim s">${img(p)}</div><a href="#product-${p.id}">${esc(p.n)}</a><br><button class="lnk" onclick="rm(${p.id})">Remove</button></th>`).join('')}</tr>${body}</table></div>`}
+
+/* Accounts */
+const PERMS={customer:['Browse, filter and compare monitors','Write, edit and delete your own reviews','Report reviews'],moderator:['Everything a customer can do','Keep or remove reported reviews','Suspend or restore customers'],admin:['Everything a moderator can do','Edit store prices and stock','Add categories and filters'],owner:['Everything an admin can do','Create staff accounts and change roles','See the full audit log']};
+const DEMO={1:'Cust0mer!26',2:'Mod3rate!26',3:'Adm1n!26pw',4:'0wner!26key'};
+const hp=async(e,p)=>{try{const k=await crypto.subtle.importKey('raw',new TextEncoder().encode(p),'PBKDF2',false,['deriveBits']),b=await crypto.subtle.deriveBits({name:'PBKDF2',salt:new TextEncoder().encode('bd:'+e.toLowerCase()),iterations:100000,hash:'SHA-256'},k,256);return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}catch(x){return btoa(e.toLowerCase()+':'+p)}};
+const code=()=>String(100000+crypto.getRandomValues(new Uint32Array(1))[0]%900000);
+const sd=p=>me()&&(me().sv||[]).includes(p.id)?'♥ Saved':'♡ Save';
+let GID=0,FE='';
+function img(p){return p.img?`<span class="ph"><img src="${esc(p.img)}" alt="${esc(p.n)}" loading="lazy" onerror="this.remove()">${art(p)}</span>`:art(p)}
+function art(p){const g='g'+(++GID),uw=p.res=='UWQHD',w=uw?200:p.sz>=32?176:p.sz>=27?156:140,h=Math.round(w/(uw?2.33:1.78)),x=(240-w)/2,y=14,hu=(p.id*47)%360,o=p.pn=='OLED',s=({HDR600:16,HDR400:12,HDR10:9})[p.hdr]||6,b=y+h;
+return`<svg viewBox="0 0 240 150" role="img" aria-label="${esc(p.n)}"><defs><linearGradient id="${g}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="hsl(${hu},70%,${o?8:58}%)"/><stop offset="1" stop-color="hsl(${(hu+50)%360},70%,${o?4:30}%)"/></linearGradient></defs><rect x="${x-5}" y="${y-5}" width="${w+10}" height="${h+10}" rx="6" fill="#1b2430"/><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="2" fill="url(#${g})"/><circle cx="${x+w*.72}" cy="${y+h*.3}" r="${s}" fill="hsl(${(hu+160)%360},90%,${o?62:88}%)"/><path d="M${x} ${b}L${x+w*.3} ${y+h*.55}L${x+w*.5} ${y+h*.8}L${x+w*.75} ${y+h*.5}L${x+w} ${b}Z" fill="hsl(${hu},45%,17%)" opacity=".75"/><rect x="112" y="${b+5}" width="16" height="${136-b-5}" fill="#5b677a"/><rect x="88" y="136" width="64" height="6" rx="3" fill="#5b677a"/></svg>`}
+function sv(id,el){const u=me();if(!u){toast('Sign in to save monitors.');location.hash='login';return}u.sv=u.sv||[];const on=!u.sv.includes(id);u.sv=on?u.sv.concat(id):u.sv.filter(x=>x!=id);save();if(el)el.textContent=on?'♥ Saved':'♡ Save';else acct();toast(on?'Saved to your account':'Removed from saved')}
+function fillin(e,p){$('#le').value=e;$('#lp').value=p}
+function vf(){const u=me();if(!u){location.hash='login';return}if(u.v){location.hash='account';return}if(!u.vc){u.vc=code();save()}
+$('#app').innerHTML=`<div class="auth"><div class="card"><h2>Verify your email</h2><p class="mu">We sent a 6-digit code to ${esc(u.e)}.</p><p class="card" style="background:var(--amt)"><b>Demo inbox</b><br>This demo can’t send email, so your code is: <b>${u.vc}</b></p><p><input id="vc" placeholder="6-digit code" inputmode="numeric" style="width:100%"></p><p id="verr" role="alert" style="color:var(--rd);margin:0 0 8px"></p><button class="btn f" onclick="vv()">Verify</button> <button class="lnk" onclick="nc()">Send a new code</button></div></div>`}
+function vv(){const u=me();if($('#vc').value.trim()!=u.vc){$('#verr').textContent='That code is incorrect.';return}u.v=1;delete u.vc;save();location.hash='account';toast('Email verified')}
+function nc(){delete me().vc;save();vf()}
+const cat=p=>p.c||'Monitors';
+const spread=p=>{const a=p.o.filter(x=>x[3]).map(x=>x[1]);return a.length?Math.max(...a)-Math.min(...a):0};
+function cx(){const m=$('#md');if(!m.innerHTML)return;m.innerHTML='';document.body.style.overflow='';if($('#ls'))list();nav()}
+function cm(){const ps=CMP.map(id=>S.P.find(x=>x.id==id)).filter(Boolean),cs=S.P.filter(x=>!CMP.includes(x.id)&&(!ps.length||cat(x)==cat(ps[0]))),sc=($('.md')||{}).scrollTop||0,nm=ps.length?cat(ps[0]):'products';
+$('#md').innerHTML=`<div class="ov" onclick="if(event.target==this)cx()"><div class="md" role="dialog" aria-modal="true" aria-label="Compare products"><div class="mh"><h2 style="margin:0">Compare ${nm.toLowerCase()}</h2><button class="btn" id="cxb" onclick="cx()">Close</button></div><div class="slots">${[0,1,2,3].map(i=>ps[i]?`<div class="slot"><div class="pim t s" style="--hu:${(ps[i].id*47)%360}">${img(ps[i])}</div><b>${esc(ps[i].n)}</b><span class="pr" style="font-size:1rem">${money(ch(ps[i])[1])}</span><button class="lnk" onclick="rm(${ps[i].id})">Remove</button></div>`:`<div class="slot empty">${i<2?'Pick a product below':'Add up to 4'}</div>`).join('')}</div>${ps.length>=4?'':`<h3>${ps.length?'Add another to compare':'Pick a product to start'}</h3><div class="strip">${cs.map(p=>`<button class="pick" onclick="tg(${p.id})"><div class="pim t s" style="--hu:${(p.id*47)%360}">${img(p)}</div><b>${esc(p.n)}</b><br><span class="mu">${money(ch(p)[1])}</span></button>`).join('')||'<p class="mu">No more products in this category.</p>'}</div>`}<div class="sc">${cmpv()}</div></div></div>`;
+document.body.style.overflow='hidden';const m=$('.md');m.scrollTop=sc;if(!sc)$('#cxb').focus()}
+function ph(pid,inp){const f=inp.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const c=document.createElement('canvas'),k=Math.min(1,640/im.width);c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);S.P.find(p=>p.id==pid).img=c.toDataURL('image/jpeg',.82);lg('uploaded a photo');save();tab();toast('Photo saved')};im.onerror=()=>toast('That file isn’t an image.');im.src=r.result};r.readAsDataURL(f)}
+function rph(id){delete S.P.find(p=>p.id==id).img;save();tab()}
+function fg(){$('#app').innerHTML=`<div class="auth"><div class="card"><h2>Reset your password</h2><div id="fgb"><p><label>Email<br><input id="fe" type="email" style="width:100%"></label></p><button class="btn f" onclick="fs()">Send reset code</button> <a href="#login" class="mu">Back to sign in</a></div></div></div>`}
+function fs(){FE=$('#fe').value.trim().toLowerCase();const u=S.users.find(x=>x.e.toLowerCase()==FE);if(u){u.rc=code();u.rx=Date.now()+6e5;save()}
+$('#fgb').innerHTML=`<p class="mu">If that email has an account, we’ve sent a 6-digit code.</p>${u?`<p class="card" style="background:var(--amt)"><b>Demo inbox</b><br>This demo can’t send email, so your code is: <b>${u.rc}</b></p>`:''}<p><input id="fc" placeholder="6-digit code" inputmode="numeric" style="width:100%"></p><p><input id="fp" type="password" autocomplete="new-password" placeholder="New password (8+ characters)" style="width:100%"></p><p id="ferr" role="alert" style="color:var(--rd);margin:0 0 8px"></p><button class="btn f" onclick="fr()">Set new password</button>`}
+async function fr(){const u=S.users.find(x=>x.e.toLowerCase()==FE),p=$('#fp').value,er=m=>{$('#ferr').textContent=m};
+if(!u||!u.rc||u.rc!=$('#fc').value.trim()||Date.now()>u.rx){er('That code is wrong or has expired.');return}
+if(p.length<8){er('Use at least 8 characters.');return}
+u.h=await hp(u.e,p);delete u.rc;delete u.rx;save();location.hash='login';toast('Password updated. Sign in with it now.')}
+function out(){S.u=null;save();location.hash='browse';route();toast('Signed out')}
+function lgn(){if(me()){location.hash='account';return}
+$('#app').innerHTML=`<div class="auth"><div class="card"><h2>Sign in</h2><p><label>Email<br><input id="le" type="email" autocomplete="username" style="width:100%"></label></p><p><label>Password<br><input id="lp" type="password" autocomplete="current-password" style="width:100%" onkeydown="if(event.key=='Enter')dl()"></label></p><p id="lerr" role="alert" style="color:var(--rd);margin:0 0 8px"></p><button class="btn f" onclick="dl()">Sign in</button> <a href="#register" class="mu">Create an account</a><br><a href="#forgot" class="mu">Forgot your password?</a></div><div class="card"><h3>Try a demo account</h3><p class="mu">Each role has its own password. Tap one to fill in the form, then sign in.</p>${S.users.filter(u=>DEMO[u.id]).map(u=>`<p><button class="btn" onclick="fillin('${u.e}','${DEMO[u.id]}')" style="width:100%;text-align:left">${esc(u.n)}, ${u.r}<span class="tip">${esc(u.e)} / ${DEMO[u.id]}</span></button></p>`).join('')}</div></div>`}
+async function dl(){const e=$('#le').value.trim().toLowerCase(),u=S.users.find(x=>x.e.toLowerCase()==e),h=u?await hp(e,$('#lp').value):'',er=m=>{$('#lerr').textContent=m};
+if(!u||u.h!=h){er('Email or password is incorrect.');return}
+if(u.b){er('This account is suspended. Contact the site owner.');return}
+S.u=u.id;save();location.hash='account'}
+function reg(){if(me()){location.hash='account';return}
+$('#app').innerHTML=`<div class="auth"><div class="card"><h2>Create an account</h2><p class="mu">Customer accounts can write and report reviews.</p><p><label>Display name<br><input id="rn" maxlength="30" style="width:100%"></label></p><p><label>Email<br><input id="re" type="email" autocomplete="username" style="width:100%"></label></p><p><label>Password (8+ characters)<br><input id="rp" type="password" autocomplete="new-password" style="width:100%"></label></p><p id="rerr" role="alert" style="color:var(--rd);margin:0 0 8px"></p><button class="btn f" onclick="dr()">Create account</button> <a href="#login" class="mu">I already have one</a></div></div>`}
+async function dr(){const n=$('#rn').value.trim(),e=$('#re').value.trim().toLowerCase(),p=$('#rp').value,er=m=>{$('#rerr').textContent=m};
+if(!n||!/^\S+@\S+\.\S+$/.test(e)){er('Enter your name and a valid email.');return}
+if(p.length<8){er('Use a password with at least 8 characters.');return}
+if(S.users.some(x=>x.e.toLowerCase()==e)){er('An account with this email already exists.');return}
+const u={id:Date.now(),n,e,r:'customer',v:0,vc:code(),d:new Date().toISOString().slice(0,10),h:await hp(e,p)};S.users.push(u);S.u=u.id;save();location.hash='verify';toast('Account created. Verify your email to post reviews.')}
+function acct(){const u=me();if(!u){location.hash='login';return}
+const mine=S.R.filter(x=>x.u==u.id&&x.s=='ok'),rp=S.R.filter(x=>x.x&&x.s=='ok').length,r=rank();
+$('#app').innerHTML=`<h2>My account</h2>${u.v?'':'<div class="card" style="background:var(--amt);margin-bottom:14px">Verify your email to post reviews. <a href="#verify">Verify now</a></div>'}<div class="two"><div><div class="card"><h3>${esc(u.n)} <span class="tag ${r>=2?'warn':'ok'}">${u.r}</span></h3><p class="mu">${esc(u.e)}<br>Member since ${u.d}</p><p><label class="mu">Display name<br><input id="an" value="${esc(u.n)}" maxlength="30"></label> <button class="btn" onclick="sn()">Save</button></p></div><div class="card" style="margin-top:14px"><h4>Change password</h4><p><input id="op" type="password" placeholder="Current password" style="width:100%"></p><p><input id="np" type="password" placeholder="New password (8+ characters)" style="width:100%"></p><button class="btn" onclick="cp()">Update password</button></div><div class="card" style="margin-top:14px"><h4>What your role can do</h4><ul>${PERMS[u.r].map(x=>`<li>${x}</li>`).join('')}</ul></div></div><div>${r>=2?`<div class="card" style="margin-bottom:14px"><h4>Staff dashboard</h4><p>${rp} reported ${rp==1?'review':'reviews'} waiting. ${S.users.length} accounts, ${S.R.filter(x=>x.s=='ok').length} live reviews, ${S.P.length} monitors.</p><a class="btn f" href="#admin">Open admin</a></div>`:''}${(()=>{const a=(u.sv||[]).map(id=>S.P.find(p=>p.id==id)).filter(Boolean);return`<h3>Saved monitors (${a.length})</h3>`+(a.map(p=>`<div class="rv"><a href="#product-${p.id}">${esc(p.n)}</a> <b class="pr" style="font-size:1rem">${money(ch(p)[1])}</b> <button class="lnk" onclick="sv(${p.id})">Remove</button></div>`).join('')||'<p class="mu">Nothing saved yet. Tap Save on any monitor.</p>')})()}<h3 style="margin-top:20px">My reviews (${mine.length})</h3>${mine.map(x=>`<div class="rv" id="mr${x.id}"><span class="star">${stars(x.r)}</span> <a href="#product-${x.p}">${esc(S.P.find(p=>p.id==x.p).n)}</a><p>${esc(x.t)}</p><button class="lnk" onclick="edr(${x.id})">Edit</button> <button class="lnk" onclick="dv(${x.id})">Delete</button></div>`).join('')||'<p class="mu">You haven’t written a review yet. Open a monitor you own and share your experience.</p>'}</div></div>`}
+function sn(){const n=$('#an').value.trim();if(!n){toast('Enter a name.');return}const u=me();u.n=n;S.R.forEach(x=>{if(x.u==u.id)x.n=n});save();nav();acct();toast('Saved')}
+async function cp(){const u=me();if(await hp(u.e,$('#op').value)!=u.h){toast('Current password is wrong.');return}const p=$('#np').value;if(p.length<8){toast('Use at least 8 characters.');return}u.h=await hp(u.e,p);save();acct();toast('Password updated')}
+function edr(id){const x=S.R.find(r=>r.id==id);$('#mr'+id).innerHTML=`<textarea id="et">${esc(x.t)}</textarea><p><button class="btn f" onclick="sev(${id})">Save</button> <button class="lnk" onclick="acct()">Cancel</button></p>`}
+function sev(id){const t=$('#et').value.trim();if(t.length<10){toast('Write at least 10 characters.');return}S.R.find(r=>r.id==id).t=t;save();acct();toast('Review updated')}
+function dv(id){S.R.find(r=>r.id==id).s='removed';save();acct();toast('Review deleted')}
+function ban(id){const u=S.users.find(x=>x.id==id);u.b=u.b?0:1;lg((u.b?'suspended ':'restored ')+u.n);save();tab()}
+async function mkstaff(){const n=$('#stn').value.trim(),e=$('#ste').value.trim().toLowerCase(),p=$('#stp').value,r=$('#str').value;
+if(!n||!/^\S+@\S+\.\S+$/.test(e)||p.length<8){toast('Add a name, a valid email and an 8+ character password.');return}
+if(S.users.some(x=>x.e.toLowerCase()==e)){toast('That email is already used.');return}
+S.users.push({id:Date.now(),n,e,r,v:1,d:new Date().toISOString().slice(0,10),h:await hp(e,p)});lg('created '+r+' account for '+n);save();tab();toast('Account created')}
+
+/* Admin */
+function adm(){const r=rank();
+if(r<2){$('#app').innerHTML='<div class="card"><h2>Staff only</h2><p>You need a moderator, admin or owner account to open this area. <a href="#login">Sign in</a></p></div>';return}
+const T=[['mod','Moderation',2],['price','Prices',3],['cat','Categories',3],['usr','Users and log',4]].filter(t=>r>=t[2]);
+if(!T.find(t=>t[0]==TAB))TAB=T[0][0];
+$('#app').innerHTML=`<h2>Admin</h2><div class="tabs">${T.map(t=>`<button class="btn ${t[0]==TAB?'f':''}" onclick="TAB='${t[0]}';adm()">${t[1]}</button>`).join('')}</div><div id="tb"></div>`;tab()}
+function tab(){const el=$('#tb');
+if(TAB=='mod'){const q=S.R.filter(x=>x.x&&x.s=='ok');
+el.innerHTML=`<h3>Reported reviews (${q.length})</h3>`+(q.length?`<div class="sc"><table><tr><th>Review</th><th>Reason</th><th></th></tr>${q.map(x=>`<tr><td><b>${esc(S.P.find(p=>p.id==x.p).n)}</b><br>${esc(x.n)}: ${esc(x.t)}</td><td>${esc(x.x)}</td><td><button class="btn" onclick="ra(${x.id},1)">Keep</button> <button class="btn d" onclick="ra(${x.id},0)">Remove</button></td></tr>`).join('')}</table></div>`:'<p class="mu">Nothing to review. Reports from customers appear here.</p>')+`<h3 style="margin-top:20px">Members</h3><div class="sc"><table><tr><th>Name</th><th>Email</th><th>Status</th><th></th></tr>${S.users.filter(u=>u.r=='customer').map(u=>`<tr><td>${esc(u.n)}</td><td>${esc(u.e)}</td><td>${u.b?'<span class="tag warn">Suspended</span>':'<span class="tag ok">Active</span>'}</td><td><button class="btn ${u.b?'':'d'}" onclick="ban(${u.id})">${u.b?'Restore':'Suspend'}</button></td></tr>`).join('')}</table></div>`}
+else if(TAB=='price'){const p=S.P.find(x=>x.id==PSEL)||S.P[0],c=ch(p);PSEL=p.id;
+el.innerHTML=`<h3>Store prices</h3><p><select onchange="PSEL=+this.value;tab()">${S.P.map(x=>`<option value="${x.id}" ${x.id==p.id?'selected':''}>${esc(x.n)}</option>`).join('')}</select></p><div class="sc"><table><tr><th>Store</th><th>Price (S$)</th><th>In stock</th><th></th></tr>${p.o.map((o,i)=>`<tr><td>${esc(o[0])}</td><td><input id="pp${i}" type="number" min="1" value="${o[1]}" style="width:90px"></td><td><input id="ps${i}" type="checkbox" ${o[3]?'checked':''}></td><td><button class="btn" onclick="savep(${p.id},${i})">Save</button></td></tr>`).join('')}</table></div><p>Catalogue now shows <b>${money(c[1])}</b> at ${esc(c[0])}.</p><h3>Product photo</h3><div class="card"><div class="pim t" style="--hu:${(p.id*47)%360};max-width:260px">${img(p)}</div><p class="mu">Upload a real photo of this monitor (JPG or PNG). It replaces the illustration everywhere on the site.</p><input type="file" accept="image/*" onchange="ph(${p.id},this)"> ${p.img?`<button class="btn d" onclick="rph(${p.id})">Remove photo</button>`:''}</div>`}
+else if(TAB=='cat'){el.innerHTML=`<h3>Categories</h3><p class="mu">Each attribute becomes a filter and a compare row. No code change needed.</p><div class="grid">${S.C.map(c=>`<div class="card"><b>${esc(c.n)}</b> <span class="tag ${c.l?'ok':'warn'}">${c.l?'Live':'Draft'}</span><p class="mu">Filters and compare rows:</p>${c.a.map(a=>`<span class="tag">${esc(a)}</span> `).join('')}</div>`).join('')}</div><h3 style="margin-top:20px">Add a category</h3><p><input id="cn" placeholder="Category name"></p><p><input id="ca" placeholder="Attributes, separated by commas" style="width:100%;max-width:420px"></p><button class="btn f" onclick="addc()">Add category</button>`}
+else{el.innerHTML=`<h3>Users</h3><div class="sc"><table><tr><th>Name</th><th>Role</th></tr>${S.users.map(u=>`<tr><td>${esc(u.n)}</td><td><select ${u.r=='owner'?'disabled':''} onchange="sro(${u.id},this.value)">${(u.r=='owner'?['owner']:['customer','moderator','admin']).map(x=>`<option ${x==u.r?'selected':''}>${x}</option>`).join('')}</select></td></tr>`).join('')}</table></div><h3>Create a staff account</h3><div class="card"><p><input id="stn" placeholder="Name"> <input id="ste" type="email" placeholder="Email"></p><p><input id="stp" type="password" placeholder="Temporary password (8+ characters)"> <select id="str"><option>moderator</option><option>admin</option></select></p><button class="btn f" onclick="mkstaff()">Create account</button></div><h3 style="margin-top:20px">Audit log</h3>${S.L.length?'<ul>'+S.L.map(l=>`<li>${esc(l)}</li>`).join('')+'</ul>':'<p class="mu">Staff actions are recorded here.</p>'}`}}
+function ra(id,keep){const x=S.R.find(r=>r.id==id);if(keep)x.x='';else x.s='removed';lg((keep?'kept':'removed')+' a review by '+x.n);save();tab()}
+function savep(pid,i){const p=S.P.find(x=>x.id==pid),v=+$('#pp'+i).value;if(!(v>0)){toast('Enter a price above 0.');return}
+p.o[i][1]=v;p.o[i][3]=$('#ps'+i).checked?1:0;lg('set '+p.o[i][0]+' price for '+p.n+' to '+money(v));save();tab();toast('Saved. Catalogue updated.')}
+function addc(){const n=$('#cn').value.trim(),a=$('#ca').value.split(',').map(x=>x.trim()).filter(Boolean);if(!n||!a.length){toast('Add a name and at least one attribute.');return}
+S.C.push({n,a,l:0});lg('added category '+n);save();tab()}
+function sro(id,r){const u=S.users.find(x=>x.id==id);u.r=r;lg('changed '+u.n+' to '+r);save();nav();tab()}
+
+(async()=>{load();for(const u of S.users)if(!u.h)u.h=await hp(u.e,DEMO[u.id]);save();window.addEventListener('hashchange',route);document.addEventListener('keydown',e=>{if(e.key=='Escape')cx()});route()})();
+</script>
+</body>
+</html>
